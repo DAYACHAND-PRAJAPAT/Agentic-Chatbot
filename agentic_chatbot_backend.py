@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph.message import add_messages
 
+
 load_dotenv()
 
 llm = ChatGroq(model="llama-3.3-70b-versatile")
@@ -22,6 +23,8 @@ def chat_node(state: ChatState):
 
 
 checkpoint = MemorySaver()
+
+
 graph = StateGraph(ChatState)
 # Add nodes
 graph.add_node('chat_node', chat_node)
